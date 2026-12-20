@@ -222,7 +222,7 @@ The program's rules apply throughout:
 - WCAG AAA contrast
 - a dyslexia-friendly setting that stays on
 
-Instructor mode (PIN 3693) is in the Settings tray.
+Instructor mode (behind the instructor PIN) is in the Settings tray.
 
 ## Running the checks
 

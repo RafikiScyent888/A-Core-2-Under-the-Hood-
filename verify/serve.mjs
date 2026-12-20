@@ -24,5 +24,5 @@ export function serve(dir, rewrites) {
 export async function browser(extraArgs) {
   const pwPath = process.env.PW || '/opt/node22/lib/node_modules/playwright/index.mjs';
   const pw = await import(pwPath); const { chromium } = pw.default || pw;
-  return chromium.launch({ executablePath: process.env.CHROME || '/opt/pw-browsers/chromium-1194/chrome-linux/chrome', args: ['--headless=new', '--no-sandbox', '--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'].concat(extraArgs || []) });
+  return chromium.launch({ executablePath: process.env.CHROME || '/opt/pw-browsers/chromium', args: ['--headless=new', '--no-sandbox', '--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'].concat(extraArgs || []) });
 }

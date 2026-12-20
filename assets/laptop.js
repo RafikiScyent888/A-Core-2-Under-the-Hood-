@@ -248,12 +248,15 @@ function row(p, id, label, note, on, set) {
   const l = el("label", null, label); l.setAttribute("for", id); box.addEventListener("change", function () { set(box.checked); });
   r.appendChild(box); r.appendChild(l); r.appendChild(el("span", "note", note)); p.appendChild(r);
 }
+/* Only a hash of the instructor PIN is kept in this public page (FNV-1a, as Patch Bay and the program's other sites). */
+const PIN_HASH = 1166938428;
+function pinOk(v) { let s = "patchbay-instructor:" + String(v).trim(), h = 2166136261 >>> 0; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h === PIN_HASH; }
 function askPIN() {
   const p = root.querySelector(".pop"); p.innerHTML = ""; p.appendChild(el("h2", null, "Instructor PIN"));
   p.appendChild(el("p", "note", "This keeps the answers out of a student's way rather than out of their reach."));
   const lab = el("label", null, "PIN"); const inp = el("input", "field"); inp.type = "password"; inp.id = "pin-in"; inp.inputMode = "numeric"; lab.setAttribute("for", "pin-in");
   const err = el("p", "err"); err.hidden = true; err.setAttribute("role", "alert");
-  function tryIt() { if (inp.value.trim() === "3693") { instructor = true; pop = "tray"; togglePop("tray"); refresh(); } else { err.hidden = false; err.textContent = "That is not the PIN. Nothing has changed."; inp.select(); } }
+  function tryIt() { if (pinOk(inp.value)) { instructor = true; pop = "tray"; togglePop("tray"); refresh(); } else { err.hidden = false; err.textContent = "That is not the PIN. Nothing has changed."; inp.select(); } }
   inp.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); tryIt(); } });
   const r = el("div", "start-foot"); r.appendChild(btn("Unlock", "b pri small", tryIt)); r.appendChild(btn("Cancel", "b small", function () { pop = "tray"; togglePop("tray"); }));
   [lab, inp, err, r].forEach(function (x) { p.appendChild(x); }); inp.focus();

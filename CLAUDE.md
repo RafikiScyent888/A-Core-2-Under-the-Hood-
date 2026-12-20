@@ -173,7 +173,7 @@ nothing.
   default the dropdown opens on. The `core` path must be complete on its own.
 - **Themes and reading:** dark by default, with a light toggle. The dyslexia
   toggle persists.
-- **Instructor mode**, PIN 3693.
+- **Instructor mode**, behind the instructor PIN (the owner has it; it is not written in this public repo).
 - **Progress** survives a closed tab.
 - **Grading:** mechanism-led and consequence-graded, at project scale.
   Requirements are buried in the customer's waffle on purpose.
@@ -420,7 +420,7 @@ is no build step, and nothing is fetched from another site.
 | File | What it is |
 |---|---|
 | `index.html` | The page: the laptop fills the window; the full footer sits under it |
-| `laptop.js` | The laptop. It holds:<br>• sign-in (password `TechStart-2026`, shown on screen)<br>• the desktop, windows you can move, the taskbar, Start, and the Settings tray (dyslexia, light mode, instructor PIN 3693)<br>• Help Desk: the queue, and one page per ticket<br>• remote support sessions, which drop on restart, shutdown or a crash<br>• Mason's chat and the hint ladder<br>• crawl, walk and run (`LEVEL`, `WALKS`)<br>• the walk-over (`ROUTES`, `walkOver`)<br>A test seam: `window.__LAP` |
+| `laptop.js` | The laptop. It holds:<br>• sign-in (password `TechStart-2026`, shown on screen)<br>• the desktop, windows you can move, the taskbar, Start, and the Settings tray (dyslexia, light mode, instructor PIN)<br>• Help Desk: the queue, and one page per ticket<br>• remote support sessions, which drop on restart, shutdown or a crash<br>• Mason's chat and the hint ladder<br>• crawl, walk and run (`LEVEL`, `WALKS`)<br>• the walk-over (`ROUTES`, `walkOver`)<br>A test seam: `window.__LAP` |
 | `laptop.css` | The laptop's own look. It follows light/dark as Windows does |
 | `desktop.js` | One PC's Windows 11 screen, drawn inside a remote session or on the monitor at the desk |
 | `style.css` | The styles `desktop.js` uses |
@@ -2698,3 +2698,23 @@ The owner asked what "exam views for the two chat sims" meant, then said
   separate task.
 - **Next:** Networking, then Core 1 improvements (the owner's order). Core
   2's exam views are now complete: all 11 sims.
+
+## The accreditation pass (20 December 2026)
+
+The owner asked what was next for accreditation, said yes to the program footer on every site, then "Yes finish the
+accreditation" (20 December 2026). Every page was measured as it opens (desk and phone), after every press, with every link and
+button reached by Tab and hovered, on a device set to dark, with each theme saved, and for the footer, covers, words hidden by the
+layout, width and outside fetches. Before: 0 of 27 runs under the floor in every state as the laptop opens (its sign-in screen),
+on a dark device and with each theme saved (`c2vm.theme`), none after presses or with focus and hover; covers, hidden words, width and
+outside fetches clear. The laptop's own contrast check measures every app after sign-in. Only the footer failed: the program's words
+shared the footer with the credits line, so its words didn't match.
+- **The program footer** after the credits, which stay in the dark band as `<aside class="under">`. The contrast check's footer plant
+  now darkens both (`.under p, #cwp-footer p`), and is caught.
+- **The instructor PIN out of every public file:** the laptop keeps only a hash of it (FNV-1a, as Patch Bay and the program's other
+  sites); `verify/page.mjs` and `verify/contrast.mjs` read `CWP_PIN`; the README and this file no longer say it. Old commits still hold
+  it (no history rewrite without the owner's word). `verify/serve.mjs` names the browser where the November rebuild put it.
+
+### Checks: `verify/all.sh`
+
+`CWP_PIN=<the PIN> bash verify/all.sh` runs the program's tools on the page (see CySA-Sims' and Network-Sims' CLAUDE.md), then
+`logic`, `page` and `contrast`. Without `CWP_PIN` the page and contrast checks stop and say so.

@@ -37,6 +37,9 @@
    ===================================================================== */
 import { serve, browser } from "./serve.mjs";
 const ROOT = new URL("..", import.meta.url).pathname;
+/* the instructor PIN is kept out of this public repo: run with CWP_PIN set to it */
+const PIN = process.env.CWP_PIN;
+if (!PIN) { console.error("Set CWP_PIN to the instructor PIN to run this check (it is kept out of this public repo)."); process.exit(2); }
 
 const lum = (c) => { const f = (v) => (v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); };
 const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
@@ -207,7 +210,7 @@ export async function run(extraCss) {
     await hd.locator("#res-note").fill("Testing said MSVCP100.dll was missing. Reinstalled Testing from Software Center and tested it opens.");
     await hd.getByRole("button", { name: "Close the ticket" }).click();
     await sweep(tag + ": closed");
-    await page.locator(".tb", { hasText: "Settings" }).click(); await page.locator("#instructorBtn").click(); await page.locator("#pin-in").fill("3693"); await page.locator("#pin-in").press("Enter");
+    await page.locator(".tb", { hasText: "Settings" }).click(); await page.locator("#instructorBtn").click(); await page.locator("#pin-in").fill(PIN); await page.locator("#pin-in").press("Enter");
     await page.locator(".tb", { hasText: "Settings" }).click();
     await sweep(tag + ": instructor mode");
     await page.keyboard.press("Escape"); await page.evaluate(() => window.__LAP.openWin("helpdesk"));
@@ -761,7 +764,7 @@ const PLANTS = {
   "a process's file path in a faint grey": ".ex-tmp { color: #8b93a1 !important; }",
   "the diagram's numbered slots in a pale blue": ".ex-slot { background: #7fb2ff !important; }",
   "the Wi-Fi scan's overlap line in a pale red": ".rt-clash.bad { color: #e08a8a !important; }",
-  "the footer, below the fold, in a faint grey": "footer.under p { color: #5b6270 !important; }",
+  "the footer, below the fold, in a faint grey": ".under p, #cwp-footer p { color: #5b6270 !important; }",
   "the street's band chart in pale bars": ".sv-bar { background: #8da2d6 !important; }",
   "the customer chat's mood words in a faint grey": ".cc-mood-n, .cc-mood-l { color: #8b93a1 !important; }",
   "Mobile devices' failed sync in a pale red": ".mdm-res.bad { color: #e08a8a !important; }",

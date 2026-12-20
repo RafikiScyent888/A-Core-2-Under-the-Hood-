@@ -59,6 +59,9 @@
 import { serve, browser } from "./serve.mjs";
 import path from "node:path"; import { fileURLToPath } from "node:url";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+/* the instructor PIN is kept out of this public repo: run with CWP_PIN set to it */
+const PIN = process.env.CWP_PIN;
+if (!PIN) { console.error("Set CWP_PIN to the instructor PIN to run this check (it is kept out of this public repo)."); process.exit(2); }
 const INC = { L1: "INC20410", L2: "INC20411", L4: "INC20413", D1: "INC20416", D4: "INC20419", D5: "INC20420", M1: "INC20422", M2: "INC20423", M3: "INC20424", M4: "INC20425", M5: "INC20426", M6: "INC20427", E1: "INC20428", E2: "INC20429", E4: "INC20431", R1: "INC20434", R3: "INC20436", R4: "INC20437", W1: "INC20440", W3: "INC20442", P1: "INC20446", P3: "INC20448", N1: "INC20452", N4: "INC20455", WR1: "INC20458", WR4: "INC20461", CE1: "INC20464", CE3: "INC20466", CR3: "INC20472", X1: "INC20476", X2: "INC20477", X5: "INC20480", MB1: "INC20482", MB5: "INC20486", OI1: "INC20488", OI2: "INC20489", OI3: "INC20490", OI4: "INC20491", OI5: "INC20492", OI6: "INC20493", FS1: "INC20494", FS2: "INC20495", FS3: "INC20496", FS4: "INC20497", FS5: "INC20498", FS6: "INC20499", SF1: "INC20500", SF2: "INC20501", SF3: "INC20502", SF4: "INC20503", SF5: "INC20504", SF6: "INC20505" };
 const NOTES = {
   SF1: "Smoke from the back of WS1, from its power supply. Got John to step back, brought the CO2 extinguisher (not the water one), switched off at the wall socket and unplugged it, and the smoke stopped. Tagged it DO NOT USE and escalated to Tier 2 for a new power supply.",
@@ -620,7 +623,7 @@ async function run(rewrites, groups) {
     });
     await step("INSTRUCTOR", async (p) => {
       await signIn(p);
-      await p.locator(".tb", { hasText: "Settings" }).click(); await p.locator("#instructorBtn").click(); await p.locator("#pin-in").fill("3693"); await p.locator("#pin-in").press("Enter"); await p.waitForTimeout(200);
+      await p.locator(".tb", { hasText: "Settings" }).click(); await p.locator("#instructorBtn").click(); await p.locator("#pin-in").fill(PIN); await p.locator("#pin-in").press("Enter"); await p.waitForTimeout(200);
       await take(p, "X5"); await p.waitForTimeout(200);
       const n = await p.locator(".qi").count(); let bad = [];
       for (let i = 0; i < n; i++) {
