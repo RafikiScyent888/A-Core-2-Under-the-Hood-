@@ -11,7 +11,12 @@
 <script type="importmap">{ "imports": { "three": "./assets/three/three.module.min.js", "three/addons/": "./assets/three/addons/" } }</script>
 <script>
   try {
-    document.documentElement.setAttribute("data-reading", localStorage.getItem("c2vm.reading") === "dyslexia" ? "dyslexia" : "default");
+    /* Easier reading is one setting for the whole program ("cwp-easier-reading": "1" on, "0" off), so switched on on any Cyber
+       Warrior site it is on here, and the other way round. Until it has been set anywhere, this laptop's older key still counts,
+       and a student who had it on here has it carried over to the shared setting. */
+    var cwpR = localStorage.getItem("cwp-easier-reading");
+    if (cwpR === null && localStorage.getItem("c2vm.reading") === "dyslexia") { cwpR = "1"; localStorage.setItem("cwp-easier-reading", "1"); }
+    document.documentElement.setAttribute("data-reading", cwpR === "1" ? "dyslexia" : "default");
     document.documentElement.setAttribute("data-theme", localStorage.getItem("c2vm.theme") === "light" ? "light" : "dark");
   } catch (e) { document.documentElement.setAttribute("data-theme", "dark"); }
 </script>

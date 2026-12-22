@@ -19,6 +19,6 @@ out=$(node verify/covers.mjs . "${PS[@]}"); echo "$out" | grep -v ": clear"; ech
 out=$(node verify/overlap.mjs . "${PS[@]}"); echo "$out" | grep -v ": clear"; echo "$out" | grep -q "HIDDEN BY LAYOUT 0" || fail=1
 out=$(node verify/wide.mjs . "${PS[@]}"); echo "$out" | grep -v "+0px"; echo "$out" | grep -q "+[1-9]\|LEFT OF THE WINDOW" && fail=1
 out=$(node verify/outside.mjs . "${PS[@]}"); echo "$out" | grep -v "^ok"; echo "$out" | grep -q "OUTSIDE FAILURES 0" || fail=1
-# the site's own checks: logic, page, contrast (run with CWP_PIN set to the instructor PIN: it is kept out of this public repo)
-for c in logic page contrast; do out=$(node verify/$c.mjs 2>&1); st=$?; echo "$out" | tail -2; [ $st = 0 ] || { echo "FAIL verify/$c.mjs (exit $st)"; fail=1; }; done
+# the site's own checks: logic, page, contrast, reading-shared (Easier reading is the program's one setting) (run with CWP_PIN set to the instructor PIN: it is kept out of this public repo)
+for c in logic page contrast reading-shared; do out=$(node verify/$c.mjs 2>&1); st=$?; echo "$out" | tail -2; [ $st = 0 ] || { echo "FAIL verify/$c.mjs (exit $st)"; fail=1; }; done
 echo "ALL CHECKS: $([ $fail = 0 ] && echo PASS || echo FAIL)"; exit $fail

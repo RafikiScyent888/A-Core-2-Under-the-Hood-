@@ -233,7 +233,7 @@ function togglePop(kind) {
     const f2 = el("div", "start-foot"); f2.appendChild(again); p.appendChild(f2);
   } else {
     p.setAttribute("aria-label", "Settings"); p.appendChild(el("h2", null, "Settings"));
-    row(p, "set-dys", "Dyslexia-friendly text", "Wider spacing, shorter lines, no italics. Stays on, on every Cyber Warrior site.", get("c2vm.reading") === "dyslexia", function (on) { put("c2vm.reading", on ? "dyslexia" : "default"); document.documentElement.setAttribute("data-reading", on ? "dyslexia" : "default"); });
+    row(p, "set-dys", "Dyslexia-friendly text", "Wider spacing, shorter lines, no italics. Stays on, on every Cyber Warrior site.", get("cwp-easier-reading") === "1", function (on) { put("cwp-easier-reading", on ? "1" : "0"); document.documentElement.setAttribute("data-reading", on ? "dyslexia" : "default"); });
     row(p, "set-light", "Light mode", "Dark is the default. Both are checked for contrast. Stays on.", get("c2vm.theme") === "light", function (on) { put("c2vm.theme", on ? "light" : "dark"); document.documentElement.setAttribute("data-theme", on ? "light" : "dark"); });
     const r = el("div", "row"); const ib = btn(instructor ? "Instructor mode: on" : "Instructor mode", "b small", function () { if (instructor) { instructor = false; togglePop("tray"); refresh(); } else askPIN(); });
     ib.setAttribute("aria-pressed", String(instructor)); ib.id = "instructorBtn"; r.appendChild(el("span")); r.appendChild(ib);

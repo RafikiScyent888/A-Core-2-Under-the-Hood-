@@ -166,7 +166,7 @@ export async function run(extraCss) {
   async function pass(theme, reading) {
     const tag = theme + (reading ? "+dyslexia" : "");
     await page.goto(S.url + "/index.html");
-    await page.evaluate(([t, r]) => { localStorage.clear(); localStorage.setItem("c2vm.theme", t); if (r) localStorage.setItem("c2vm.reading", "dyslexia"); }, [theme, reading]);
+    await page.evaluate(([t, r]) => { localStorage.clear(); localStorage.setItem("c2vm.theme", t); if (r) localStorage.setItem("cwp-easier-reading", "1"); }, [theme, reading]);
     await page.reload(); await page.waitForTimeout(300);
     await sweep(tag + ": lock screen");
     await page.getByRole("button", { name: "Press to sign in" }).click();

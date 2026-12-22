@@ -172,7 +172,7 @@ nothing.
 - **Four lengths:** Quick, Lab, Project and Layered, with Layered as the
   default the dropdown opens on. The `core` path must be complete on its own.
 - **Themes and reading:** dark by default, with a light toggle. The dyslexia
-  toggle persists.
+  toggle persists, as the program's one Easier reading setting (`cwp-easier-reading`, since 22 December 2026; below).
 - **Instructor mode**, behind the instructor PIN (the owner has it; it is not written in this public repo).
 - **Progress** survives a closed tab.
 - **Grading:** mechanism-led and consequence-graded, at project scale.
@@ -2718,3 +2718,14 @@ shared the footer with the credits line, so its words didn't match.
 
 `CWP_PIN=<the PIN> bash verify/all.sh` runs the program's tools on the page (see CySA-Sims' and Network-Sims' CLAUDE.md), then
 `logic`, `page` and `contrast`. Without `CWP_PIN` the page and contrast checks stop and say so.
+
+## Easier reading is the program's one setting (22 December 2026)
+
+The owner: "Do the small fixes". The Settings tray's "Dyslexia-friendly text" said "Stays on, on every Cyber Warrior site" but was
+saved under this laptop's own key (`c2vm.reading`), so it never reached the other sites and theirs never reached this one. It now
+reads and saves the program's shared setting, `cwp-easier-reading` ("1" on, "0" off), the one the hub, the test banks and every site
+with the Easier reading button use. The head script stamps `data-reading` from it before the page paints; until it has been set
+anywhere, `c2vm.reading` still counts, and "on" there is carried over to the shared setting. `verify/reading-shared.mjs` (in all.sh):
+five cases in a fresh browser each (nothing saved; on and off from another site; the old key alone, on and off), 10 checks; the live
+laptop fails 3; calibrated 3 of 3. `verify/page.mjs` PERSIST also checks the press saves "1" under the shared setting, and its plant
+and `verify/contrast.mjs`'s reading states use the shared key.

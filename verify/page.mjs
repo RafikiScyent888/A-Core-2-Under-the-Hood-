@@ -754,6 +754,7 @@ async function run(rewrites, groups) {
       if ((await p.evaluate(() => window.__LAP.engine.ticket() && window.__LAP.engine.ticket().id)) !== "L4") F("PERSIST: the open ticket was lost on reload");
       if ((await guesses(p)) !== g) F("PERSIST: the guess count was lost on reload");
       if ((await p.getAttribute("html", "data-reading")) !== "dyslexia") F("PERSIST: dyslexia-friendly text did not stay on after a reload");
+      if ((await p.evaluate(() => localStorage.getItem("cwp-easier-reading"))) !== "1") F("PERSIST: dyslexia-friendly text is not saved in the program's shared setting (cwp-easier-reading)");
     });
 
     await step("MALWARE", async (p) => {
@@ -1248,7 +1249,7 @@ const PLANTS = [
   ["EXAM", "the chat shows every customer message at once, sent or not", { "assets/examui.js": [["const k = i + 1; if (k > st.reach) return;", "const k = i + 1;"]] }],
   ["EXAM", "a wrong chat reply stays sent after Submit, so it can't be chosen again", { "assets/examui.js": [["if (!st.ok[f.id]) { delete st.sent[f.id]; delete st.vals[f.id]; }", "if (false) {}"]] }],
   ["EXAM", "the chat practices lose the ticket's hands-on check", { "assets/examui.js": [["if (x.who === \"check\") {", "if (x.who === \"check\") { return;"]] }],
-  ["PERSIST", "the dyslexia setting is not saved", { "assets/laptop.js": [["put(\"c2vm.reading\", on ? \"dyslexia\" : \"default\");", ""]] }]
+  ["PERSIST", "the dyslexia setting is not saved", { "assets/laptop.js": [["put(\"cwp-easier-reading\", on ? \"1\" : \"0\");", ""]] }]
 ];
 
 if (!process.argv.includes("--plant")) {
